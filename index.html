@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Потолок.Pro — Натяжные потолки в Москве и области</title>
+    <meta name="description" content="Установка натяжных потолков в Москве и МО. Бесплатный замер, чистый монтаж, рассрочка 0%. Гарантия 10 лет.">
+    <style>
+        /* ===== RESET & BASE ===== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: #334155;
+            background: #ffffff;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* ===== UTILITIES ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            font-size: 1.875rem;
+            font-weight: 700;
+            text-align: center;
+            color: #0f172a;
+            margin-bottom: 2.5rem;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #e2e8f0;
+            z-index: 1000;
+            transition: box-shadow 0.3s;
+        }
+
+        .header.scrolled {
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #0f172a;
+            letter-spacing: -0.02em;
+        }
+
+        .logo span {
+            color: #2563eb;
+        }
+
+        .nav {
+            display: none;
+        }
+
+        .nav-link {
+            font-size: 0.9375rem;
+            font-weight: 500;
+            color: #475569;
+            transition: color 0.2s;
+            padding: 0.5rem 0;
+        }
+
+        .nav-link:hover {
+            color: #2563eb;
+        }
+
+        .header-cta {
+            display: none;
+            background: #2563eb;
+            color: #fff;
+            font-size: 0.875rem;
+            font-weight: 600;
+            padding: 0.625rem 1.25rem;
+            border-radius: 8px;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .header-cta:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+        }
+
+        .mobile-menu-btn {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            padding: 0.5rem;
+        }
+
+        .mobile-menu-btn span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: #0f172a;
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            padding-top: 96px;
+            padding-bottom: 4rem;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(37,99,235,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(6,182,212,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            background: rgba(255,255,255,0.1);
+            color: #e2e8f0;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            padding: 0.375rem 0.875rem;
+            border-radius: 9999px;
+            border: 1px solid rgba(255,255,255,0.15);
+            backdrop-filter: blur(4px);
+        }
+
+        .badge-icon {
+            width: 14px;
+            height: 14px;
+            color: #06b6d4;
+        }
+
+        .hero-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1.15;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-title-accent {
+            background: linear-gradient(90deg, #60a5fa, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.0625rem;
+            color: #94a3b8;
+            max-width: 540px;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 0.875rem 1.75rem;
+            border-radius: 10px;
+            transition: all 0.2s;
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(37,99,235,0.35);
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37,99,235,0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.08);
+            color: #e2e8f0;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.15);
+        }
+
+        .hero-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .hero-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 1rem;
+            backdrop-filter: blur(4px);
+        }
+
+        .hero-feature-icon {
+            width: 36px;
+            height: 36px;
+            min-width: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #2563eb, #06b6d4);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 0.875rem;
+            font-weight: 700;
+        }
+
+        .hero-feature-text {
+            font-size: 0.8125rem;
+            color: #cbd5e1;
+            line-height: 1.4;
+        }
+
+        .hero-feature-text strong {
+            color: #f1f5f9;
+            display: block;
+            font-size: 0.9375rem;
+            margin-bottom: 0.125rem;
+        }
+
+        /* ===== FEATURES ===== */
+        .features {
+            background: #f8fafc;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+        }
+
+        .feature-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 1.75rem;
+            transition: box-shadow 0.3s, transform 0.3s;
+        }
+
+        .feature-card:hover {
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transform: translateY(-4px);
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #eff6ff, #ecfeff);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+        }
+
+        .feature-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-desc {
+            font-size: 0.9375rem;
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        /* ===== GALLERY ===== */
+        .gallery {
+            background: #ffffff;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            cursor: pointer;
+        }
+
+        .gallery-item-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover .gallery-item-bg {
+            transform: scale(1.08);
+        }
+
+        .gallery-item-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(15,23,42,0.85) 0%, rgba(15,23,42,0.2) 50%, transparent 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 1.25rem;
+        }
+
+        .gallery-item-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 0.25rem;
+        }
+
+        .gallery-item-desc {
+            font-size: 0.8125rem;
+            color: #cbd5e1;
+        }
+
+        /* ===== PRICING ===== */
+        .pricing {
+            background: #f8fafc;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: #ffffff;
+            border: 2px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 2rem;
+            position: relative;
+            transition: box-shadow 0.3s, transform 0.3s;
+        }
+
+        .pricing-card:hover {
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transform: translateY(-4px);
+        }
+
+        .pricing-card.featured {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 4px rgba(37,99,235,0.1);
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(90deg, #2563eb, #06b6d4);
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.375rem 1rem;
+            border-radius: 9999px;
+        }
+
+        .pricing-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #0f172a;
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .pricing-price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #0f172a;
+            text-align: center;
+            margin-bottom: 0.25rem;
+        }
+
+        .pricing-price span {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #64748b;
+        }
+
+        .pricing-period {
+            text-align: center;
+            font-size: 0.875rem;
+            color: #94a3b8;
+            margin-bottom: 1.5rem;
+        }
+
+        .pricing-features {
+            margin-bottom: 1.5rem;
+        }
+
+        .pricing-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.625rem;
+            padding: 0.5rem 0;
+            font-size: 0.9375rem;
+            color: #475569;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .pricing-feature:last-child {
+            border-bottom: none;
+        }
+
+        .pricing-feature-check {
+            width: 20px;
+            height: 20px;
+            min-width: 20px;
+            background: #dbeafe;
+            color: #2563eb;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.625rem;
+            font-weight: 700;
+        }
+
+        .pricing-btn {
+            width: 100%;
+            padding: 0.875rem;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .pricing-btn-outline {
+            background: transparent;
+            color: #2563eb;
+            border: 2px solid #2563eb;
+        }
+
+        .pricing-btn-outline:hover {
+            background: #2563eb;
+            color: #ffffff;
+        }
+
+        .pricing-btn-solid {
+            background: #2563eb;
+            color: #ffffff;
+            border: 2px solid #2563eb;
+        }
+
+        .pricing-btn-solid:hover {
+            background: #1d4ed8;
+            border-color: #1d4ed8;
+        }
+
+        /* ===== CONTACT ===== */
+        .contact {
+            background: #ffffff;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+        }
+
+        .contact-info-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info-desc {
+            font-size: 1rem;
+            color: #64748b;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .contact-items {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .contact-item-icon {
+            width: 44px;
+            height: 44px;
+            min-width: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #eff6ff, #ecfeff);
+            border-radius: 10px;
+            font-size: 1.125rem;
+        }
+
+        .contact-item-label {
+            font-size: 0.8125rem;
+            color: #94a3b8;
+            margin-bottom: 0.125rem;
+        }
+
+        .contact-item-value {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        .contact-form {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 1.75rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 0.375rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 1rem;
+            color: #0f172a;
+            background: #ffffff;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            font-family: inherit;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+        }
+
+        .form-input::placeholder {
+            color: #94a3b8;
+        }
+
+        textarea.form-input {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-submit {
+            width: 100%;
+            background: #2563eb;
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 0.875rem;
+            border-radius: 10px;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .form-submit:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+        }
+
+        .form-privacy {
+            font-size: 0.8125rem;
+            color: #94a3b8;
+            text-align: center;
+            margin-top: 0.75rem;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: #0f172a;
+            color: #94a3b8;
+            padding: 2.5rem 0 1.5rem;
+        }
+
+        .footer-top {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .footer-logo span {
+            color: #60a5fa;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.25rem;
+        }
+
+        .footer-link {
+            font-size: 0.9375rem;
+            color: #cbd5e1;
+            transition: color 0.2s;
+        }
+
+        .footer-link:hover {
+            color: #ffffff;
+        }
+
+        .footer-divider {
+            height: 1px;
+            background: rgba(255,255,255,0.1);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-bottom {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            text-align: center;
+            font-size: 0.875rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (min-width: 640px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-cta-group {
+                flex-direction: row;
+            }
+
+            .btn {
+                width: auto;
+            }
+
+            .hero-features {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .pricing-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (min-width: 768px) {
+            .nav {
+                display: flex;
+                gap: 2rem;
+            }
+
+            .header-cta {
+                display: inline-flex;
+            }
+
+            .mobile-menu-btn {
+                display: none;
+            }
+
+            .hero-title {
+                font-size: 3.25rem;
+            }
+
+            .section-title {
+                font-size: 2.25rem;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr 1.2fr;
+                align-items: start;
+            }
+
+            .footer-top {
+                flex-direction: row;
+                justify-content: space-between;
+                text-align: left;
+            }
+
+            .footer-bottom {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .features-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header" id="header">
+        <div class="container header-inner">
+            <a href="#" class="logo">Потолок<span>.Pro</span></a>
+            <nav class="nav">
+                <a href="#features" class="nav-link">Преимущества</a>
+                <a href="#gallery" class="nav-link">Галерея</a>
+                <a href="#pricing" class="nav-link">Цены</a>
+                <a href="#contact" class="nav-link">Контакты</a>
+            </nav>
+            <a href="#contact" class="header-cta">Бесплатный замер</a>
+            <button class="mobile-menu-btn" aria-label="Меню">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="hero">
+        <div class="container hero-inner">
+            <div class="hero-badges">
+                <span class="badge">
+                    <svg class="badge-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    Гарантия 10 лет
+                </span>
+                <span class="badge">
+                    <svg class="badge-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    Монтаж за 1 день
+                </span>
+                <span class="badge">
+                    <svg class="badge-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                    Рассрочка 0%
+                </span>
+            </div>
+            <h1 class="hero-title">
+                Натяжные потолки<br>
+                <span class="hero-title-accent">в Москве и области</span>
+            </h1>
+            <p class="hero-subtitle">
+                Установка качественных натяжных потолков любой сложности. 
+                Бесплатный замер, чистый монтаж без пыли, работаем по договору.
+            </p>
+            <div class="hero-cta-group">
+                <a href="#contact" class="btn btn-primary">
+                    Рассчитать стоимость
+                    <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                </a>
+                <a href="tel:+74951234567" class="btn btn-secondary">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                    +7 (495) 123-45-67
+                </a>
+            </div>
+            <div class="hero-features">
+                <div class="hero-feature">
+                    <div class="hero-feature-icon">5+</div>
+                    <div class="hero-feature-text">
+                        <strong>лет опыта</strong>
+                        Работаем с 2019
+                    </div>
+                </div>
+                <div class="hero-feature">
+                    <div class="hero-feature-icon">2k</div>
+                    <div class="hero-feature-text">
+                        <strong>установлено</strong>
+                        Потолков в 2024
+                    </div>
+                </div>
+                <div class="hero-feature">
+                    <div class="hero-feature-icon">24</div>
+                    <div class="hero-feature-text">
+                        <strong>часа на связи</strong>
+                        Приём заявок
+                    </div>
+                </div>
+                <div class="hero-feature">
+                    <div class="hero-feature-icon">★</div>
+                    <div class="hero-feature-text">
+                        <strong>4.9 рейтинг</strong>
+                        На Яндексе
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FEATURES ===== -->
+    <section class="section features" id="features">
+        <div class="container">
+            <h2 class="section-title">Почему выбирают нас</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3 class="feature-title">Лучшие материалы</h3>
+                    <p class="feature-desc">Только сертифицированные плёнки Pongs и MSD из Европы. Гарантия 10 лет на материал и монтаж.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">✨</div>
+                    <h3 class="feature-title">Чистый монтаж</h3>
+                    <p class="feature-desc">Работаем без пыли и грязи. Защищаем мебель и пол. Убираемся после себя — вы получаете готовый результат.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💡</div>
+                    <h3 class="feature-title">Светильники в подарок</h3>
+                    <p class="feature-desc">При заказе от 20 м² — LED-светильники в подарок. Поможем подобрать оптимальное освещение.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3 class="feature-title">Монтаж за день</h3>
+                    <p class="feature-desc">Среднее время установки — 3-5 часов. Приезжаем утром, к вечеру вы любуетесь новым потолком.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💳</div>
+                    <h3 class="feature-title">Рассрочка 0%</h3>
+                    <p class="feature-desc">До 12 месяцев без переплат и первого взноса. Оформление за 10 минут — нужен только паспорт.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3 class="feature-title">200+ оттенков</h3>
+                    <p class="feature-desc">Матовые, глянцевые, сатиновые, тканевые. Фотопечать и многоуровневые конструкции.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== GALLERY ===== -->
+    <section class="section gallery" id="gallery">
+        <div class="container">
+            <h2 class="section-title">Наши работы</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <div class="gallery-item-bg" style="background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%);"></div>
+                    <div class="gallery-item-overlay">
+                        <h3 class="gallery-item-title">Глянцевый потолок</h3>
+                        <p class="gallery-item-desc">2-комнатная квартира, Москва</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-item-bg" style="background: linear-gradient(135deg, #134e4a 0%, #06b6d4 100%);"></div>
+                    <div class="gallery-item-overlay">
+                        <h3 class="gallery-item-title">Матовый белый</h3>
+                        <p class="gallery-item-desc">Коттедж, Новая Рига</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-item-bg" style="background: linear-gradient(135deg, #312e81 0%, #6366f1 100%);"></div>
+                    <div class="gallery-item-overlay">
+                        <h3 class="gallery-item-title">Многоуровневый</h3>
+                        <p class="gallery-item-desc">Студия, Хамовники</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-item-bg" style="background: linear-gradient(135deg, #7c2d12 0%, #f59e0b 100%);"></div>
+                    <div class="gallery-item-overlay">
+                        <h3 class="gallery-item-title">С фотопечатью</h3>
+                        <p class="gallery-item-desc">Детская, Красногорск</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PRICING ===== -->
+    <section class="section pricing" id="pricing">
+        <div class="container">
+            <h2 class="section-title">Стоимость</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-name">Базовый</div>
+                    <div class="pricing-price">350 <span>₽/м²</span></div>
+                    <div class="pricing-period">Матовая плёнка белая</div>
+                    <ul class="pricing-features">
+                        <li class="pricing-feature">
+                            <span class="pricing-feature-check">✓</span>
+                            Плёнка Pongs standart
+                        </li>
+                        <li class="pricing-feature">
+                            <span class="pricing-feature-check">✓</span>
+                            Белый профиль
+                        </li>
+                        <li class="pricing-feature">
+                            <span class="pricing-feature-check">✓</span>
+                            Монтаж 1 день
+                        </li>
+                        <li class="pricing-feature">
+                            <span class="pricing-feature-check">✓</span>
+                            Гарантия 3 года
+                        </li>
+                    </ul>
+                    <button class="pricing-btn pricing-btn-outline">Выбрать</button>
+                </div>
+                <div class="pricing-card featured">
+                    <div class="pricing-badge">Популярный</div>
+                    <div class="pricing-name">Оптимальный</div>
+                    <div class="pricing-price">550 <span>₽/м²</span></div>
+                    <div class="pricing-period">Глянец или сатин</div>
+                    <ul class="pricing-features">
+                        <li class="pricing-feature">
+                            <span class="pricing-feature-check">✓</span>
+                            Плёнка Pongs premium
+                        </li>
+                        <li class="pricing-feature">
+                            <span class="pricing-feature-check">✓</span>
+                            Скрытый профиль
+                        </li>
+                        <li class="pricing-feature">
+                            <span class="pricing-feature-check">✓</span>
+                            Обвод труб включён
+                        </li>
+                        <li class="pricing-feature">
+                            <span class="pricing-feature-check">✓</span>
+                            Установка светильников
+                        </li>
+                        <li class="pricing-feature">
+                            <span class="pricing-feature-check">✓</span>
+                            Гарантия 10 лет
+                        </li>
+                    </ul>
+                    <button class="pricing-btn pricing-btn-solid">Выбрать</button>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-name">Премиум</div>
+                    <div class="pricing-price">850 <span>₽/м²</span></div>
+                    <div class="pricing-period">Ткань Descor / фотопечать</div>
+                    <ul class="pricing-features">
+                        <li class="pricing-feature">
+                            <span class="pricing-feature-check">✓</span>
+                            Ткань Descor Германия
+                        </li>
+                        <li class="pricing-feature">
+                            <span class="pricing-feature-check">✓</span>
+                            Многоуровневые формы
+                        </li>
+                        <li class="pricing-feature">
+                            <span class="pricing-feature-check">✓</span>
+                            Парящие линии
+                        </li>
+                        <li class="pricing-feature">
+                            <span class="pricing-feature-check">✓</span>
+                            Подсветка RGB
+                        </li>
+                        <li class="pricing-feature">
+                            <span class="pricing-feature-check">✓</span>
+                            Гарантия 15 лет
+                        </li>
+                    </ul>
+                    <button class="pricing-btn pricing-btn-outline">Выбрать</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="section contact" id="contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h2 class="contact-info-title">Оставьте заявку</h2>
+                    <p class="contact-info-desc">
+                        Перезвоним за 15 минут, ответим на вопросы и рассчитаем точную стоимость. 
+                        Бесплатный выезд замерщика в день обращения.
+                    </p>
+                    <div class="contact-items">
+                        <div class="contact-item">
+                            <div class="contact-item-icon">📞</div>
+                            <div>
+                                <div class="contact-item-label">Телефон</div>
+                                <div class="contact-item-value">+7 (495) 123-45-67</div>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-item-icon">✉️</div>
+                            <div>
+                                <div class="contact-item-label">Email</div>
+                                <div class="contact-item-value">info@potolok-pro.ru</div>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-item-icon">📍</div>
+                            <div>
+                                <div class="contact-item-label">Адрес</div>
+                                <div class="contact-item-value">Москва, ул. Строителей, 12</div>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-item-icon">🕐</div>
+                            <div>
+                                <div class="contact-item-label">Режим работы</div>
+                                <div class="contact-item-value">Ежедневно 9:00 — 21:00</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form" action="https://formspree.io/f/xnqevjdr" method="POST">
+                    <div class="form-group">
+                        <label class="form-label" for="name">Ваше имя</label>
+                        <input class="form-input" type="text" id="name" name="name" placeholder="Иван Иванов" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="phone">Телефон</label>
+                        <input class="form-input" type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="area">Площадь помещения</label>
+                        <input class="form-input" type="text" id="area" name="area" placeholder="Например, 45 м²">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="message">Комментарий</label>
+                        <textarea class="form-input" id="message" name="message" placeholder="Какой потолок хотите? Есть особенности?"></textarea>
+                    </div>
+                    <button type="submit" class="form-submit">Отправить заявку</button>
+                    <p class="form-privacy">Нажимая кнопку, вы соглашаетесь с политикой конфиденциальности</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <a href="#" class="footer-logo">Потолок<span>.Pro</span></a>
+                <nav class="footer-links">
+                    <a href="#features" class="footer-link">Преимущества</a>
+                    <a href="#gallery" class="footer-link">Галерея</a>
+                    <a href="#pricing" class="footer-link">Цены</a>
+                    <a href="#contact" class="footer-link">Контакты</a>
+                </nav>
+            </div>
+            <div class="footer-divider"></div>
+            <div class="footer-bottom">
+                <span>© 2024 Потолок.Pro. Все права защищены.</span>
+                <span>Натяжные потолки в Москве и МО</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== SCROLL HEADER EFFECT ===== -->
+    <script>
+        (function() {
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 10) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+        })();
+    </script>
+
+</body>
+</html>
